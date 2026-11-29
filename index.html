@@ -3,196 +3,251 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f5f0" />
+    <meta name="theme-color" content="#101412" />
     <meta
       name="description"
-      content="Build a personalized beauty routine from products by L'Oréal brands."
+      content="Explore Richmond Kofi Korsah's portfolio of thoughtful digital products across AI, space discovery, sustainability, and event experiences."
     />
-    <meta
-      name="routine-worker-url"
-      content="https://08-prj-loreal-chatbot.rkorsah.workers.dev/api/chat"
-    />
-    <title>Ritual | Your product-aware routine builder</title>
+    <title>Selected Work — Richmond Kofi Korsah</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href="#top" aria-label="Ritual home">
-        <span class="wordmark-mark" aria-hidden="true">R</span>
-        <span>ritual<span class="wordmark-period">.</span></span>
+      <a class="brand" href="#top" aria-label="Richmond Kofi Korsah, home">
+        <span class="brand-mark" aria-hidden="true">RK</span>
+        <span>Richmond Kofi Korsah</span>
       </a>
-      <p class="header-note">A more thoughtful beauty routine starts here.</p>
-      <button
-        class="direction-toggle"
-        id="directionToggle"
-        type="button"
-        aria-label="Toggle right-to-left layout"
-        aria-pressed="false"
-      >
-        RTL
-      </button>
-      <span class="header-edition">YOUR PERSONAL EDIT</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Selected work <span>04</span></a>
+        <a class="nav-cta" href="#about">The approach <span aria-hidden="true">↘</span></a>
+      </nav>
     </header>
 
     <main id="top">
-      <section class="intro">
-        <p class="eyebrow">THE EVERYDAY BEAUTY EDIT</p>
-        <h1>Good routines<br /><em>feel like you.</em></h1>
-        <p class="intro-copy">
-          Choose the products you love. We’ll help you turn them into a simple,
-          personal ritual—one considered step at a time.
-        </p>
-        <div class="intro-stats" aria-label="About this product collection">
-          <span><strong id="productCount">—</strong> curated products</span>
-          <span class="stat-divider" aria-hidden="true"></span>
-          <span>From the L’Oréal family</span>
-        </div>
-        <div class="ambient-controls" role="group" aria-label="Ambient music controls">
-          <button
-            class="music-toggle"
-            id="musicToggle"
-            type="button"
-            aria-pressed="false"
-          >
-            <span class="music-icon" aria-hidden="true">♫</span>
-            <span id="musicToggleText">Play ambient music</span>
-          </button>
-          <label class="music-volume-control" for="musicVolume">
-            <span>Volume</span>
-            <input id="musicVolume" type="range" min="0" max="100" value="35" />
-          </label>
-          <span class="music-status" id="musicStatus" role="status" aria-live="polite">
-            Optional soft instrumental loop
-          </span>
-        </div>
-      </section>
-
-      <section class="builder" aria-label="Choose products and build a routine">
-        <div class="catalog">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">01 — BUILD YOUR EDIT</p>
-              <h2>Find your favorites</h2>
-            </div>
-            <span class="selection-count" id="selectionCount" aria-live="polite">0 selected</span>
-          </div>
-
-          <div class="filters">
-            <label class="filter-label" for="categoryFilter">Category</label>
-            <select id="categoryFilter">
-              <option value="all">All categories</option>
-              <option value="skincare">Skincare</option>
-              <option value="haircare">Haircare</option>
-              <option value="makeup">Makeup</option>
-              <option value="fragrance">Fragrance</option>
-            </select>
-            <label class="search-label" for="productSearch">Search products</label>
-            <input
-              id="productSearch"
-              type="search"
-              placeholder="Search by name, brand, or concern"
-              autocomplete="off"
-            />
-          </div>
-
-          <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite">
-            Loading products…
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DIGITAL PRODUCT PORTFOLIO</p>
+          <h1 id="hero-title">Ideas that make<br />the <span>everyday</span> matter.</h1>
+          <p class="hero-description">
+            A collection of digital experiences built around a simple belief:
+            technology should make useful things feel more human.
           </p>
-          <div class="product-grid" id="productGrid" aria-label="Products"></div>
+          <a class="primary-link" href="#work">
+            Explore selected work <span aria-hidden="true">↓</span>
+          </a>
         </div>
-
-        <aside class="routine-column" aria-label="Your selected products and routine chat">
-          <section class="selected-panel" aria-labelledby="selectedHeading">
-            <div class="section-heading compact-heading">
-              <div>
-                <p class="eyebrow">YOUR EDIT</p>
-                <h2 id="selectedHeading">Selected products</h2>
-              </div>
-              <button class="text-button" id="clearSelection" type="button" disabled>
-                Clear all
-              </button>
-            </div>
-            <p class="selected-hint" id="selectedHint">Your saved picks will appear here.</p>
-            <ul class="selected-list" id="selectedList" aria-live="polite"></ul>
-            <button class="primary-button generate-button" id="generateRoutine" type="button" disabled>
-              <span>Generate my routine</span>
-              <span aria-hidden="true">↗</span>
-            </button>
-            <p class="privacy-note">
-              Your routine updates automatically when your selection changes. Only selected products are sent.
-            </p>
-          </section>
-
-          <section class="chat-panel" aria-labelledby="chatHeading">
-            <div class="chat-heading">
-              <div>
-                <p class="eyebrow">02 — MAKE IT YOURS</p>
-                <h2 id="chatHeading">Your routine, in conversation</h2>
-              </div>
-              <button class="text-button" id="clearChat" type="button" disabled>
-                New chat
-              </button>
-            </div>
-            <div
-              class="chat-messages"
-              id="chatMessages"
-              role="log"
-              aria-live="polite"
-              aria-relevant="additions text"
-              aria-label="Routine conversation"
-            >
-              <div class="chat-welcome" id="chatWelcome">
-                <span class="welcome-sparkle" aria-hidden="true">✳</span>
-                <p>Your routine will take shape here.</p>
-                <span>Ask about order, frequency, or how to make it work for you.</span>
-              </div>
-            </div>
-            <form class="chat-form" id="chatForm">
-              <label class="visually-hidden" for="chatInput">Ask a follow-up question</label>
-              <input
-                id="chatInput"
-                name="message"
-                type="text"
-                maxlength="1200"
-                placeholder="Ask a follow-up question…"
-                autocomplete="off"
-                disabled
-              />
-              <button class="send-button" id="sendMessage" type="submit" aria-label="Send message" disabled>
-                <span aria-hidden="true">↑</span>
-              </button>
-            </form>
-            <label class="web-search-toggle" for="webSearchToggle">
-              <input id="webSearchToggle" type="checkbox" checked />
-              <span>Use current web sources</span>
-              <small>Include clickable citations when available</small>
-            </label>
-            <p class="chat-note">Beauty guidance, not medical advice. Patch test new products.</p>
-          </section>
+        <aside class="hero-note" aria-label="Portfolio focus">
+          <span class="note-index">A point of view</span>
+          <p>Start with a real need.<br />Make the next step feel<br /><em>clear, useful, and alive.</em></p>
+          <div class="note-tags">
+            <span>AI &amp; consumer</span>
+            <span>Science &amp; discovery</span>
+            <span>Climate &amp; community</span>
+          </div>
         </aside>
+        <div class="hero-bottom">
+          <span>Four projects</span>
+          <span class="hero-rule" aria-hidden="true"></span>
+          <span>One human-centered lens</span>
+          <a href="#work" aria-label="Scroll to selected work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
 
-      <p class="page-note">
-        Product names and descriptions are provided for discovery. Always check
-        the product packaging and official brand site for current details.
-        Product photos are from
-        <a href="https://world.openbeautyfacts.org/" target="_blank" rel="noopener noreferrer">Open Beauty Facts contributors</a>
-        under the CC BY-SA 3.0 license.
-      </p>
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SELECTED PROJECTS <span class="heading-number">/ 01—04</span></p>
+            <h2 id="work-title">Different worlds.<br /><span>Thoughtful experiences.</span></h2>
+          </div>
+          <p class="section-intro">
+            From personalized guidance to interactive discovery, each project
+            turns a focused idea into something people can explore.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <a
+            class="project-card project-ritual"
+            href="https://rkorsah.github.io/07-L-Or-al-Product-Aware-Routine-Builder-Chatbot/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Ritual, the product-aware routine builder"
+          >
+            <div class="project-art ritual-art" aria-hidden="true">
+              <span class="art-label">PERSONAL CARE / AI</span>
+              <span class="ritual-orbit orbit-one"></span>
+              <span class="ritual-orbit orbit-two"></span>
+              <div class="routine-window">
+                <div class="window-top"><span></span><span></span><span></span><b>your daily edit</b></div>
+                <div class="routine-content">
+                  <span class="routine-greeting">A little more you.</span>
+                  <span class="routine-title">Your routine,<br />thoughtfully made.</span>
+                  <div class="routine-products">
+                    <span class="product-bottle bottle-one"></span>
+                    <span class="product-bottle bottle-two"></span>
+                    <span class="product-bottle bottle-three"></span>
+                    <span class="routine-ai">✳ personal edit</span>
+                  </div>
+                </div>
+              </div>
+              <span class="art-caption">CARE, WITH A POINT OF VIEW</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>01</span><span>AI · BEAUTY · PERSONALIZATION</span></div>
+              <div class="project-title-row">
+                <div>
+                  <h3>Ritual</h3>
+                  <p>A product-aware routine builder</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-description">
+                Turn a selection of L’Oréal-family products into a practical
+                routine, with a conversational assistant for the follow-up questions.
+              </p>
+            </div>
+          </a>
+
+          <a
+            class="project-card project-space"
+            href="https://rkorsah.github.io/07-nasa-space-explorer/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open NASA Space Explorer"
+          >
+            <div class="project-art space-art" aria-hidden="true">
+              <span class="art-label">NASA / ASTRONOMY PICTURE OF THE DAY</span>
+              <span class="starfield"></span>
+              <span class="planet"></span>
+              <div class="space-window">
+                <span class="space-window-label">THE DAILY COSMOS</span>
+                <span class="space-window-title">Space,<br />on this day.</span>
+                <span class="space-window-date">PICK A DATE · EXPLORE THE ARCHIVE</span>
+                <span class="space-window-button">EXPLORE THE UNIVERSE <b>↗</b></span>
+              </div>
+              <span class="space-coordinate">A VIEW THROUGH TIME<br />NASA APOD ARCHIVE</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>02</span><span>SCIENCE · EXPLORATION · NASA</span></div>
+              <div class="project-title-row">
+                <div>
+                  <h3>Space Explorer</h3>
+                  <p>A universe of stories, one day at a time</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-description">
+                Browse NASA’s Astronomy Picture of the Day by date and discover
+                the cosmic image and story waiting in the archive.
+              </p>
+            </div>
+          </a>
+
+          <a
+            class="project-card project-water"
+            href="https://rkorsah.github.io/05-cw-game-water-quest2/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Water Quest"
+          >
+            <div class="project-art water-art" aria-hidden="true">
+              <span class="art-label">PLAY / MAKE A DIFFERENCE</span>
+              <div class="water-sun"></div>
+              <div class="water-game">
+                <span class="game-kicker">A CLEANER SHORE STARTS HERE</span>
+                <span class="game-title">WATER<br /><em>QUEST</em></span>
+                <span class="game-goal">COLLECT 20 ITEMS TO COMPLETE THE GAME</span>
+                <div class="game-score"><span>◉ &nbsp; CANS COLLECTED</span><b>00</b></div>
+                <div class="game-start">LET’S PLAY <span>→</span></div>
+              </div>
+              <span class="wave wave-one"></span>
+              <span class="wave wave-two"></span>
+              <span class="art-caption">A SMALL GAME WITH A BIGGER IDEA</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>03</span><span>CLIMATE · PLAY · ACTION</span></div>
+              <div class="project-title-row">
+                <div>
+                  <h3>Water Quest</h3>
+                  <p>A quick game for a cleaner world</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-description">
+                A fast-paced cleanup challenge: collect 20 items before time
+                runs out and turn an environmental message into play.
+              </p>
+            </div>
+          </a>
+
+          <a
+            class="project-card project-intel"
+            href="https://rkorsah.github.io/03-prj-intel-sustainability/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Intel sustainability event check-in"
+          >
+            <div class="project-art intel-art" aria-hidden="true">
+              <span class="art-label">INTEL / SUSTAINABILITY EVENT</span>
+              <div class="intel-sun"></div>
+              <span class="intel-orbit"></span>
+              <div class="checkin-window">
+                <div class="checkin-brand">
+                  <img src="img/intel-logo.svg" alt="" />
+                  <span>SUSTAINABILITY<br />IN ACTION</span>
+                </div>
+                <span class="checkin-welcome">Welcome! Ready<br />for the next check-in?</span>
+                <span class="checkin-field">Attendee name <b>Enter name</b></span>
+                <span class="checkin-field">Select team <b>Choose a team</b></span>
+                <span class="checkin-button">CHECK IN <b>↗</b></span>
+              </div>
+              <span class="art-caption">A WARM WELCOME, MADE SIMPLE</span>
+            </div>
+            <div class="project-info">
+              <div class="project-meta"><span>04</span><span>EVENTS · OPERATIONS · SUSTAINABILITY</span></div>
+              <div class="project-title-row">
+                <div>
+                  <h3>Intel Sustainability</h3>
+                  <p>Event check-in &amp; attendance overview</p>
+                </div>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="project-description">
+                A straightforward attendee check-in experience paired with an
+                attendance overview for event teams.
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">THE APPROACH</p>
+        <div class="about-content">
+          <h2 id="about-title">Useful can be<br /><span>beautiful, too.</span></h2>
+          <p>
+            The best digital experiences respect people’s time, make the next
+            step obvious, and leave room for curiosity. That’s the thread
+            connecting every project here.
+          </p>
+        </div>
+        <a class="back-to-top" href="#top">BACK TO TOP <span aria-hidden="true">↑</span></a>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <a class="wordmark footer-wordmark" href="#top">ritual<span class="wordmark-period">.</span></a>
-      <p>Beauty, thoughtfully considered.</p>
-      <span>Created by Richmond Kofi Korsah</span>
-      <span>Product details may vary by market.</span>
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">RK</span>
+        <span>Richmond Kofi Korsah</span>
+      </a>
+      <p>Independent ideas, made tangible.</p>
+      <span class="footer-year">SELECTED DIGITAL WORK</span>
     </footer>
   </body>
 </html>
